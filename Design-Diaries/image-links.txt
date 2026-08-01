@@ -1,0 +1,75 @@
+DESIGN DIARIES — IMAGE SOURCE NOTES
+====================================
+
+IMPORTANT NOTE ON IMAGES USED IN THIS BUILD
+--------------------------------------------
+Only your LOGO file was uploaded with this project. No blue watercolor
+background image was provided, and this build environment does not have
+access to external photo sites (Unsplash / Pexels / Pixabay) to download
+real photographs on your behalf.
+
+To keep the site looking premium and fully functional right now, every
+illustration, hero graphic, gallery thumbnail and background in this build
+was created as lightweight, hand-drawn inline SVG artwork and CSS gradients
+in your blue / navy / blush palette — NOT as photographs. This means:
+
+  - The site works perfectly with zero broken image links.
+  - Nothing needs to "load" — SVGs render instantly (fast performance).
+  - You can swap ANY of these illustrations for real photography later
+    without touching the layout, by following the steps below.
+
+FILES CURRENTLY IN /images
+----------------------------
+logo.png                              Your uploaded logo (background removed)
+logo-original.jpeg                    Your original uploaded logo file
+favicon.png                           Square favicon version of your logo
+menu-cafe-aroma-placeholder.pdf       Placeholder downloadable menu PDF
+menu-spice-route-placeholder.pdf      Placeholder downloadable menu PDF
+menu-brew-bloom-placeholder.pdf       Placeholder downloadable menu PDF
+
+HOW TO ADD YOUR OWN WATERCOLOR BACKGROUND
+--------------------------------------------
+1. Save your watercolor image into /images as:  watercolor-bg.jpg
+2. In css/style.css, find the token:  --gradient-hero
+3. Add, above the existing gradient layers:
+     background-image: url('../images/watercolor-bg.jpg');
+     background-size: cover;
+     background-position: center;
+   to the .hero, .page-header and .thankyou-section rules (or wrap the
+   existing gradient variable to layer on top of your photo for the
+   soft-wash overlay effect).
+
+HOW TO REPLACE A PLACEHOLDER ILLUSTRATION WITH A REAL PHOTO
+--------------------------------------------------------------
+Every placeholder graphic sits inside a container with a matching class,
+for example:
+     <div class="gallery-thumb zoom-wrap">
+       <svg>...</svg>
+     </div>
+Simply delete the <svg>...</svg> block and replace it with:
+     <img src="images/YOUR-FILE-NAME.jpg" alt="Descriptive text" loading="lazy">
+Save your photo into /images with that exact filename first.
+
+SUGGESTED FREE STOCK PHOTOS (search terms — download manually)
+------------------------------------------------------------------
+If/when you want real photography instead of the SVG illustrations, these
+searches on the listed free-to-use sites return suitable results. Search,
+review each photo's individual license, download, rename to match the
+filename you use in your HTML, and place it in /images.
+
+  Hero / background mood        -> Unsplash: "soft blue watercolor texture"
+  Restaurant / cafe website      -> Pexels: "cafe interior minimal"
+  Boutique / portfolio website   -> Pexels: "small business owner studio"
+  Consulting / business website  -> Unsplash: "modern office desk minimal"
+  Visiting card mockups          -> Pixabay: "business card mockup"
+  Menu card mockups              -> Pexels: "restaurant menu flatlay"
+  Poster design mockups          -> Unsplash: "poster mockup wall"
+
+Always confirm each image's individual license on the source site before
+commercial use, even on royalty-free platforms.
+
+WEBSITE "VIEW LIVE WEBSITE" LINKS (gallery.html)
+----------------------------------------------------
+The three sample-website cards in gallery.html currently use href="#"
+as placeholder links (as requested). Replace these with the live URLs of
+your finished client projects once they are deployed.

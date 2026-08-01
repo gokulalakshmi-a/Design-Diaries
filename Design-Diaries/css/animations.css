@@ -1,0 +1,139 @@
+/* ==========================================================================
+   DESIGN DIARIES — ANIMATIONS
+   Keyframes + motion utility classes used across the site
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PAGE LOAD TRANSITION
+   -------------------------------------------------------------------------- */
+body{
+  animation: pageFadeIn 0.6s var(--ease-smooth);
+}
+@keyframes pageFadeIn{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+
+.page-exit{
+  animation: pageFadeOut 0.35s var(--ease-smooth) forwards;
+}
+@keyframes pageFadeOut{
+  to{ opacity: 0; transform: translateY(-8px); }
+}
+
+/* --------------------------------------------------------------------------
+   FADE IN / SLIDE UP (load-in sequence, used on hero elements)
+   -------------------------------------------------------------------------- */
+@keyframes fadeIn{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+@keyframes slideUp{
+  from{ opacity: 0; transform: translateY(28px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown{
+  from{ opacity: 0; transform: translateY(-20px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft{
+  from{ opacity: 0; transform: translateX(-32px); }
+  to{ opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight{
+  from{ opacity: 0; transform: translateX(32px); }
+  to{ opacity: 1; transform: translateX(0); }
+}
+
+.hero-text .eyebrow{ animation: slideUp 0.7s 0.15s var(--ease-smooth) forwards; }
+.hero-text h1{ animation: slideUp 0.8s 0.3s var(--ease-smooth) backwards; }
+.hero-text p{ animation: slideUp 0.8s 0.45s var(--ease-smooth) backwards; }
+.hero-buttons{ animation: slideUp 0.8s 0.6s var(--ease-smooth) backwards; }
+.hero-visual{ animation: fadeIn 1.1s 0.4s var(--ease-smooth) backwards; }
+
+/* --------------------------------------------------------------------------
+   FLOATING SHAPES / CARD
+   -------------------------------------------------------------------------- */
+@keyframes floatY{
+  0%, 100%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-18px) rotate(2deg); }
+}
+
+/* --------------------------------------------------------------------------
+   BUTTON RIPPLE
+   -------------------------------------------------------------------------- */
+@keyframes rippleAnim{
+  to{ transform: scale(3.2); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   TYPING EFFECT CURSOR
+   -------------------------------------------------------------------------- */
+@keyframes blinkCursor{
+  0%, 100%{ border-color: var(--color-sky-deep); }
+  50%{ border-color: transparent; }
+}
+.typing-target{ animation: blinkCursor 0.85s step-end infinite; }
+
+/* --------------------------------------------------------------------------
+   COUNTER / NUMBER POP
+   -------------------------------------------------------------------------- */
+.stat-number.counted{ animation: numberPop 0.5s var(--ease-smooth); }
+@keyframes numberPop{
+  0%{ transform: scale(0.85); }
+  60%{ transform: scale(1.06); }
+  100%{ transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   HOVER LIFT (generic utility, applied via class)
+   -------------------------------------------------------------------------- */
+.hover-lift{ transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth); }
+.hover-lift:hover{ transform: translateY(-8px); box-shadow: var(--shadow-lift); }
+
+/* --------------------------------------------------------------------------
+   IMAGE ZOOM (used within gallery/card media)
+   -------------------------------------------------------------------------- */
+.zoom-wrap{ overflow: hidden; }
+.zoom-wrap img, .zoom-wrap svg{ transition: transform 0.7s var(--ease-smooth); }
+.zoom-wrap:hover img, .zoom-wrap:hover svg{ transform: scale(1.1); }
+
+/* --------------------------------------------------------------------------
+   CHECKMARK DRAW (thank you page)
+   -------------------------------------------------------------------------- */
+@keyframes drawCheck{
+  to{ stroke-dashoffset: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   FORM SUCCESS PULSE
+   -------------------------------------------------------------------------- */
+@keyframes successPulse{
+  0%{ transform: scale(0.9); opacity: 0; }
+  60%{ transform: scale(1.03); opacity: 1; }
+  100%{ transform: scale(1); }
+}
+.form-success{ animation: successPulse 0.6s var(--ease-smooth); }
+
+/* --------------------------------------------------------------------------
+   MOBILE MENU SLIDE
+   -------------------------------------------------------------------------- */
+@keyframes menuSlide{
+  from{ opacity: 0; transform: translateY(-14px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   SPINNER (form submitting state)
+   -------------------------------------------------------------------------- */
+@keyframes spin{
+  to{ transform: rotate(360deg); }
+}
+.spinner{
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  border-top-color: var(--color-white);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
